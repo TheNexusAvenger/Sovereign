@@ -17,6 +17,14 @@ public class RobloxExtendedGroupClient : RobloxGroupClient
     private readonly RobloxOpenCloudClient _cachingRobloxClient;
     
     /// <summary>
+    /// Roblox Open Cloud API key.
+    /// </summary>
+    public new string? OpenCloudApiKey {
+        get => this._cachingRobloxClient.OpenCloudApiKey;
+        set => this._cachingRobloxClient.OpenCloudApiKey = value;
+    }
+    
+    /// <summary>
     /// Creates an extended Roblox Group API client.
     /// </summary>
     /// <param name="httpClient">HTTP client to send requests with.</param>

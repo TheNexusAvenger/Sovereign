@@ -102,6 +102,8 @@ Entries:
     authorization haeders using HMACSHA256. This is recommended over
     `ApiKeys`, but not usable within Roblox servers. However, if
     `Sovereign.Discord` is used, at least 1 secret key is required.
+  - `OpenCloudApiKey` *(Required)*: Roblox Open Cloud API key to read
+  group membership.
   - `Rules` *(Required)*: List of rules to determine who can ban and
     unban. [See Bouncer's README about rule definitions.](https://github.com/TheNexusAvenger/Bouncer/blob/master/README.md)
     - `Name` *(Optional)*: Display name of the rule shown in logs.
@@ -129,6 +131,7 @@ Example configuration:
       "SecretKeys": [
         "MySecretKey"
       ],
+      "OpenCloudApiKey": "OpenCloudApiKey",
       "Rules": [
         {
           "Name": "Deny Special Rank",

@@ -188,6 +188,7 @@ public class BanController
         if (domainData.GroupIdRankChecks != null)
         {
             var robloxGroupClient = this.ControllerResources.GetRobloxGroupClient();
+            robloxGroupClient.OpenCloudApiKey = domainData.OpenCloudApiKey;
             foreach (var groupId in domainData.GroupIdRankChecks)
             {
                 var banningUserRank = await robloxGroupClient.GetRankInGroupAsync(actingRobloxId, groupId);

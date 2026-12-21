@@ -42,6 +42,11 @@ public class DomainConfiguration
     /// Secret keys used to authenticate requests with HMAC SHA256.
     /// </summary>
     public List<string>? SecretKeys { get; set; }
+    
+    /// <summary>
+    /// Roblox Open Cloud API key to read group membership.
+    /// </summary>
+    public string? OpenCloudApiKey { get; set; }
 
     /// <summary>
     /// Rules to authenticate users.
