@@ -38,7 +38,7 @@ public class JoinRequestBanLoopTest
         {
             Domain = "TestDomain",
             GroupId = 12345,
-            ApiKey = "TestApiKey",
+            OpenCloudApiKeyName = "TestApiKey",
         } ;
         this._joinRequestBanLoopTest = new JoinRequestBanLoop(this._groupConfiguration, new RobloxGroupClient(this._testHttpClient, this._testHttpClient));
         this._joinRequestBanLoopTest.OverrideBansDatabasePath = this._bansContextPath;

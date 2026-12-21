@@ -40,7 +40,7 @@ public class GameBanLoopTest
         {
             Domain = "TestDomain",
             GameId = 12345,
-            ApiKey = "TestApiKey",
+            OpenCloudApiKeyName = "TestApiKey",
         } ;
         this._handledBanCache = new HandledBanCache("TestDomain", 12345, gameBansContextPath);
         this._gameBanLoop = new GameBanLoop(this._gameConfiguration, this._handledBanCache, new RobloxUserRestrictionClient(this._testHttpClient));

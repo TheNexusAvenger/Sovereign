@@ -17,9 +17,9 @@ public class GameConfiguration
     public long? GameId { get; set; }
 
     /// <summary>
-    /// Open cloud API key for the game.
+    /// Name of the Open Cloud API key for the game.
     /// </summary>
-    public string? ApiKey { get; set; }
+    public string? OpenCloudApiKeyName { get; set; }
 
     /// <summary>
     /// If true, bans and unbans will not be actually performed.
@@ -48,14 +48,14 @@ public class GamesConfiguration : BaseConfiguration
                 {
                     Domain = "MyGame",
                     GameId = 12345,
-                    ApiKey = "OpenCloudApiKey1",
+                    OpenCloudApiKeyName = "OpenCloudApiKey1Name",
                     DryRun = true,
                 },
                 new GameConfiguration()
                 {
                     Domain = "MyGame",
                     GameId = 23456,
-                    ApiKey = "OpenCloudApiKey2",
+                    OpenCloudApiKeyName = "OpenCloudApiKey2Name",
                     DryRun = true,
                 },
             },

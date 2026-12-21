@@ -17,9 +17,9 @@ public class JoinRequestsGroupConfiguration
     public long? GroupId { get; set; }
 
     /// <summary>
-    /// Open cloud API key for the game.
+    /// Name of the Open Cloud API key for the game.
     /// </summary>
-    public string? ApiKey { get; set; }
+    public string? OpenCloudApiKeyName { get; set; }
 
     /// <summary>
     /// Time (in seconds) between running steps of the join request ban loop.
@@ -53,14 +53,14 @@ public class JoinRequestsConfiguration : BaseConfiguration
                 {
                     Domain = "MyGame",
                     GroupId = 12345,
-                    ApiKey = "OpenCloudApiKey1",
+                    OpenCloudApiKeyName = "OpenCloudApiKey1Name",
                     DryRun = true,
                 },
                 new JoinRequestsGroupConfiguration()
                 {
                     Domain = "MyGame",
                     GroupId = 23456,
-                    ApiKey = "OpenCloudApiKey2",
+                    OpenCloudApiKeyName = "OpenCloudApiKey2Name",
                     DryRun = true,
                 },
             },

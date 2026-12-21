@@ -7,6 +7,7 @@ using Bouncer.State.Loop;
 using Bouncer.Web.Client.Response;
 using Microsoft.EntityFrameworkCore;
 using Sovereign.Bans.Games.Configuration;
+using Sovereign.Core.Configuration;
 using Sovereign.Core.Database;
 using Sovereign.Core.Database.Model.Api;
 using Sovereign.Core.Model;
@@ -249,7 +250,7 @@ public class GameBanLoop : BaseConfigurableLoop<GameConfiguration>
     /// </summary>
     public override void OnConfigurationSet()
     {
-        this._robloxUserRestrictionClient.OpenCloudApiKey = this.Configuration.ApiKey;
+        this._robloxUserRestrictionClient.OpenCloudApiKey = ApiKeyConfiguration.GetOpenCloudApiKeyAsync(this.Configuration.OpenCloudApiKeyName).Result;
         this.Start(60);
     }
 }

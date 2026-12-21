@@ -8,6 +8,7 @@ using Bouncer.Web.Server.Model;
 using Microsoft.EntityFrameworkCore;
 using Sovereign.Bans.Games.Configuration;
 using Sovereign.Bans.Games.Web.Server.Model;
+using Sovereign.Core.Configuration;
 using Sovereign.Core.Database;
 using Sovereign.Core.Database.Model.Api;
 using Sovereign.Core.Model.Response;
@@ -46,8 +47,8 @@ public class GameBanLoopCollection : GenericLoopCollection<GameBanLoop, GamesCon
             });
             
             // Add the Open Cloud status.
-            var apiKey = loop.Configuration.ApiKey!;
-            if (!openCloudKeyToStatus.ContainsKey(apiKey))
+            var apiKey = await ApiKeyConfiguration.GetOpenCloudApiKeyAsync(loop.Configuration.OpenCloudApiKeyName);
+            if (apiKey != null && !openCloudKeyToStatus.ContainsKey(apiKey))
             {
                 try
                 {

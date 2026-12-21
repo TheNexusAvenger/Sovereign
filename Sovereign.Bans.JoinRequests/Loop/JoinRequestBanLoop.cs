@@ -9,6 +9,7 @@ using Bouncer.Web.Client.Response;
 using Bouncer.Web.Client.Response.Group;
 using Microsoft.EntityFrameworkCore;
 using Sovereign.Bans.JoinRequests.Configuration;
+using Sovereign.Core.Configuration;
 using Sovereign.Core.Database;
 using Sovereign.Core.Database.Model.Api;
 using Sovereign.Core.Database.Model.JoinRequests;
@@ -228,7 +229,7 @@ public class JoinRequestBanLoop : BaseConfigurableLoop<JoinRequestsGroupConfigur
     /// </summary>
     public override void OnConfigurationSet()
     {
-        this._robloxGroupClient.OpenCloudApiKey = this.Configuration.ApiKey;
+        this._robloxGroupClient.OpenCloudApiKey = ApiKeyConfiguration.GetOpenCloudApiKeyAsync(this.Configuration.OpenCloudApiKeyName).Result;
         this.Start(this.Configuration.LoopDelaySeconds ?? 30);
     }
 }

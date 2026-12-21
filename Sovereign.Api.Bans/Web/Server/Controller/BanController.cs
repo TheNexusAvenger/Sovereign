@@ -11,6 +11,7 @@ using Bouncer.Diagnostic;
 using Microsoft.EntityFrameworkCore;
 using Sovereign.Api.Bans.Web.Client;
 using Sovereign.Api.Bans.Web.Server.Controller.Shim;
+using Sovereign.Core.Configuration;
 using Sovereign.Core.Database.Model.Api;
 using Sovereign.Core.Model;
 using Sovereign.Core.Model.Request.Api;
@@ -188,7 +189,7 @@ public class BanController
         if (domainData.GroupIdRankChecks != null)
         {
             var robloxGroupClient = this.ControllerResources.GetRobloxGroupClient();
-            robloxGroupClient.OpenCloudApiKey = domainData.OpenCloudApiKey;
+            robloxGroupClient.OpenCloudApiKey = await ApiKeyConfiguration.GetOpenCloudApiKeyAsync(domainData.OpenCloudApiKeyName);
             foreach (var groupId in domainData.GroupIdRankChecks)
             {
                 var banningUserRank = await robloxGroupClient.GetRankInGroupAsync(actingRobloxId, groupId);

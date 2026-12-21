@@ -44,9 +44,9 @@ public class DomainConfiguration
     public List<string>? SecretKeys { get; set; }
     
     /// <summary>
-    /// Roblox Open Cloud API key to read group membership.
+    /// Name of the Roblox Open Cloud API key to read group membership.
     /// </summary>
-    public string? OpenCloudApiKey { get; set; }
+    public string? OpenCloudApiKeyName { get; set; }
 
     /// <summary>
     /// Rules to authenticate users.
@@ -120,6 +120,7 @@ public class BansConfiguration : BaseConfiguration
                     },
                     ApiKeys = new List<string>() { "TestApiKey" },
                     SecretKeys = new List<string>() { "TestSecretKey" },
+                    OpenCloudApiKeyName = "TestOpenCloudApiKeyName",
                     Rules = new List<AuthenticationRuleEntry>()
                     {
                         new AuthenticationRuleEntry()

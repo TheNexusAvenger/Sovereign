@@ -70,16 +70,10 @@ instead.
 Sovereign supports banning from games and auto-declining join requests
 from groups. Both are configured in the [Roblox Open Cloud dashboard](https://create.roblox.com/dashboard/credentials).
 
-#### Game Bans
-Under "Access Permissions" for a new or existing API key,
-`user-restrictions` needs to be added with the desired games to handle
-bans. Both `read` and `write` permissions need to be granted.
-
-#### Group Join Request Bans
-Under **a user** (NOT group), the `group` permission needs to be added
-with both `read` and `write`. At this time, there is no way to restrict
-the API key to specific groups, so an alt account for the specific groups
-is recommended.
+The following permissions are required:
+- `group.role:read` if using `GroupIdRankChecks`.
+- `user-restrictions:read` and `user-restrictions:write` if using GAme Bans.
+- `group:read` and `group:write` if using Group Join Request Bans.
 
 ### Configurations
 The intended setup for Sovereign is to be run with Docker Compose.
@@ -89,6 +83,21 @@ directory.
 When an application is run for the first time, a default configuration
 is created. On Linux with Docker, the file permissions might be `root:root`,
 so running `sudo chown` will be required.
+
+#### `api-keys.json`
+Entries:
+- `OpenCloudApiKeys` *(Required)*: Dictionary of the Open Cloud API
+  keys used by the other configurations.
+
+Example configuration:
+```json
+{
+  "OpenCloudApiKeys": {
+    "OpenCloudApiKey1Name": "OpenCloudApiKey1",
+    "OpenCloudApiKey2Name": "OpenCloudApiKey2",
+  }
+}
+```
 
 #### `api.bans.json` (`Sovereign.Api.Bans`)
 Entries:
@@ -102,8 +111,8 @@ Entries:
     authorization haeders using HMACSHA256. This is recommended over
     `ApiKeys`, but not usable within Roblox servers. However, if
     `Sovereign.Discord` is used, at least 1 secret key is required.
-  - `OpenCloudApiKey` *(Required)*: Roblox Open Cloud API key to read
-  group membership.
+  - `OpenCloudApiKeyName` *(Required)*: Name of the Roblox Open Cloud
+    API key to read group membership.
   - `Rules` *(Required)*: List of rules to determine who can ban and
     unban. [See Bouncer's README about rule definitions.](https://github.com/TheNexusAvenger/Bouncer/blob/master/README.md)
     - `Name` *(Optional)*: Display name of the rule shown in logs.
@@ -131,7 +140,7 @@ Example configuration:
       "SecretKeys": [
         "MySecretKey"
       ],
-      "OpenCloudApiKey": "OpenCloudApiKey",
+      "OpenCloudApiKeyName": "OpenCloudApiKeyName",
       "Rules": [
         {
           "Name": "Deny Special Rank",
@@ -167,8 +176,8 @@ Entries:
 - `Games` *(Required)*: List of games to apply bans/unbans to.
   - `Domain` *(Required)*: Domain of bans to apply to the game.
   - `GameId` *(Required)*: Game id (NOT place id) to apply bans/unbans.
-  - `ApiKey` *(Required)*: Roblox Open Cloud API key for updating
-    and getting user restrictions.
+  - `OpenCloudApiKeyName` *(Required)*: Name of the Roblox Open
+    Cloud API key for updating and getting user restrictions.
   - `DryRun` *(Optional)*: If `true`, the logic for bans will be
     run, but no bans or unbans will be sent to Roblox.
 - `Logging` *(Required)*: Logging configuration.
@@ -186,13 +195,13 @@ Example configuration:
     {
       "Domain": "MyGroup",
       "GameId": 123456789,
-      "ApiKey": "OpenCloudApiKey",
+      "OpenCloudApiKeyName": "OpenCloudApiKeyName",
       "DryRun": false
     },
     {
       "Domain": "MyGroup",
       "GameId": 234567890,
-      "ApiKey": "OpenCloudApiKey",
+      "OpenCloudApiKeyName": "OpenCloudApiKeyName",
       "DryRun": false
     }
   ],
@@ -210,8 +219,8 @@ Entries:
 - `Groups` *(Required)*: List of groups to deny join requests for.
   - `Domain` *(Required)*: Domain of bans to deny join requests for.
   - `GroupId` *(Required)*: Group id to deny join requests for.
-  - `ApiKey` *(Required)*: Roblox Open Cloud API key for fetching
-    and denying group join requests.
+  - `OpenCloudApiKeyName` *(Required)*: Name of the Roblox Open
+    Cloud API key for fetching and denying group join requests.
   - `LoopDelaySeconds` *(Optional)*: Delay (in seconds) between
     checking for join requests. If not specified, 30 seconds is
     used by default.
@@ -233,14 +242,14 @@ Example configuration:
     {
       "Domain": "MyGroup",
       "GroupId": 12345,
-      "ApiKey": "OpenCloudApiKey",
+      "OpenCloudApiKeyName": "OpenCloudApiKeyName",
       "LoopDelaySeconds": 15,
       "DryRun": false
     },
     {
       "Domain": "MyGroup",
       "GroupId": 23456,
-      "ApiKey": "OpenCloudApiKey",
+      "OpenCloudApiKeyName": "OpenCloudApiKeyName",
       "LoopDelaySeconds": 15,
       "DryRun": false
     }
