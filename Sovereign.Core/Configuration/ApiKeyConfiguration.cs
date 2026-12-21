@@ -34,7 +34,7 @@ public class ApiKeyConfiguration
         var programConfigurationPath = Environment.GetEnvironmentVariable("CONFIGURATION_FILE_LOCATION");
         if (programConfigurationPath != null)
         {
-            configurationPath = Path.Combine(Path.GetDirectoryName(programConfigurationPath)!, name);
+            configurationPath = Path.Combine(Path.GetDirectoryName(programConfigurationPath)!, configurationPath);
         }
         
         // Warn if no configuration exists.
