@@ -20,7 +20,7 @@ public class RobloxUserProfileClientTest
     [Test]
     public void TestGetRobloxProfileAsync()
     {
-        this._testHttpClient.SetResponse("https://users.roblox.com/v1/users/12345", HttpStatusCode.OK, "{\"name\":\"TestName\",\"displayName\":\"TestDisplayName\",\"description\":\"TestDescription\"}");
+        this._testHttpClient.SetResponse("https://apis.roblox.com/cloud/v2/users/12345", HttpStatusCode.OK, "{\"name\":\"TestName\",\"displayName\":\"TestDisplayName\",\"about\":\"TestDescription\"}");
         var response = this._client.GetRobloxProfileAsync(12345).Result;
         Assert.That(response.Name, Is.EqualTo("TestName"));
         Assert.That(response.DisplayName, Is.EqualTo("TestDisplayName"));
