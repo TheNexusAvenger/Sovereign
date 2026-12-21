@@ -279,6 +279,8 @@ Entries:
   - `ApiSecretKey` *(Required)*: Secret key used to create
     `Signature`-based `Authorization` headers. It must match at least
     1 secret key in the `SecretKeys` for the domain in the bans API.
+  - `OpenCloudApiKeyName` *(Required*): Name of the Open Cloud API key
+    for getting user profiles.
   - `BanOptions` *(Required)*: List of ban option templates for creating
     bans.
     - `Name` *(Required)*: Name of the template to display in the dropdown
@@ -308,11 +310,13 @@ Example configuration:
     "Servers": [
       {
         "Id": 123456789,
-        "Domain": "MyGroup"
+        "Domain": "MyGroup",
+        "OpenCloudApiKeyName": "OpenCloudApiKeyName"
       },
       {
         "Id": 234567890,
-        "Domain": "MyGroup"
+        "Domain": "MyGroup",
+        "OpenCloudApiKeyName": "OpenCloudApiKeyName"
       }
     ]
   },

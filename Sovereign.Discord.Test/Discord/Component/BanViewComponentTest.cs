@@ -60,7 +60,7 @@ public class BanViewComponentTest
         this._banRecordResponse.Total = 0;
         this._banRecordResponse.Entries.Clear();
 
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
         var embed = banViewComponent.GetEmbed();
         Assert.That(embed.Title, Is.EqualTo("TestDisplay1 (@TestName1) [23456]"));
         Assert.That(embed.Description, Is.EqualTo("No ban record to show."));
@@ -79,7 +79,7 @@ public class BanViewComponentTest
         description.Append($"\n**Handled by**: TestDisplay2 (@TestName2) [12345]");
         description.Append($"\n**Start time**: {banEntry.Action.StartTime.ToDiscordFormattedTime()}");
         
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
         var embed = banViewComponent.GetEmbed();
         Assert.That(embed.Title, Is.EqualTo("TestDisplay1 (@TestName1) [23456]"));
         Assert.That(embed.Description, Is.EqualTo(description.ToString()));
@@ -100,7 +100,7 @@ public class BanViewComponentTest
         description.Append($"\n**Start time**: {banEntry.Action.StartTime.ToDiscordFormattedTime()}");
         description.Append($"\n**Expire time**: {banEntry.Action.EndTime?.ToDiscordFormattedTime()}");
         
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
         var embed = banViewComponent.GetEmbed();
         Assert.That(embed.Title, Is.EqualTo("TestDisplay1 (@TestName1) [23456]"));
         Assert.That(embed.Description, Is.EqualTo(description.ToString()));
@@ -121,7 +121,7 @@ public class BanViewComponentTest
         description.Append($"\n**Start time**: {banEntry.Action.StartTime.ToDiscordFormattedTime()}");
         description.Append($"\n**Expire time**: {banEntry.Action.EndTime?.ToDiscordFormattedTime()} *(Expired)*");
         
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
         var embed = banViewComponent.GetEmbed();
         Assert.That(embed.Title, Is.EqualTo("TestDisplay1 (@TestName1) [23456]"));
         Assert.That(embed.Description, Is.EqualTo(description.ToString()));
@@ -135,7 +135,7 @@ public class BanViewComponentTest
         this._banRecordResponse.Total = 0;
         this._banRecordResponse.Entries.Clear();
 
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
         var messageComponent = banViewComponent.GetMessageComponent();
         var actionRowComponent = (ActionRowComponent) messageComponent.Components.First();
         var previousButton = (ButtonComponent) actionRowComponent.Components.ToList()[0];
@@ -151,7 +151,7 @@ public class BanViewComponentTest
     [Test]
     public void TestGetMessageComponentFirstRecord()
     {
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 0, this._userProfileResponse, this._banningUserProfileResponse);
         var messageComponent = banViewComponent.GetMessageComponent();
         var actionRowComponent = (ActionRowComponent) messageComponent.Components.First();
         var previousButton = (ButtonComponent) actionRowComponent.Components.ToList()[0];
@@ -167,7 +167,7 @@ public class BanViewComponentTest
     [Test]
     public void TestGetMessageComponentLastRecord()
     {
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 4, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 4, this._userProfileResponse, this._banningUserProfileResponse);
         var messageComponent = banViewComponent.GetMessageComponent();
         var actionRowComponent = (ActionRowComponent) messageComponent.Components.First();
         var previousButton = (ButtonComponent) actionRowComponent.Components.ToList()[0];
@@ -183,7 +183,7 @@ public class BanViewComponentTest
     [Test]
     public void TestGetMessageComponentMiddleRecord()
     {
-        var banViewComponent = new BanViewComponent(23456, this._banRecordResponse, 2, this._userProfileResponse, this._banningUserProfileResponse);
+        var banViewComponent = new BanViewComponent("TestDomain", 23456, this._banRecordResponse, 2, this._userProfileResponse, this._banningUserProfileResponse);
         var messageComponent = banViewComponent.GetMessageComponent();
         var actionRowComponent = (ActionRowComponent) messageComponent.Components.First();
         var previousButton = (ButtonComponent) actionRowComponent.Components.ToList()[0];

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Bouncer.State;
 using Discord;
@@ -58,11 +59,16 @@ public class InteractionContextWrapper : IInteractionContextWrapper
     /// Fetches the Roblox user profile.
     /// The information is not cached due to the use case in the Discord bot relying on not caching.
     /// </summary>
+    /// <param name="domain">Domain of the bans to get the API key for.</param>
     /// <param name="robloxUserId">Roblox user id to get.</param>
     /// <returns>User profile for the user id.</returns>
-    public async Task<UserProfileResponse> GetRobloxProfileAsync(long robloxUserId)
+    public async Task<UserProfileResponse> GetRobloxProfileAsync(string domain, long robloxUserId)
     {
-        return await RobloxUserProfileClient.NonCachingClient.GetRobloxProfileAsync(robloxUserId);
+        var configuration = this.GetConfiguration();
+        var apiKeyName = configuration.Domains?
+            .FirstOrDefault(entry => string.Equals(entry.Name, domain, StringComparison.CurrentCultureIgnoreCase))?
+            .OpenCloudApiKeyName;
+        return await (await RobloxUserProfileClient.GetNonCachingClientAsync(apiKeyName)).GetRobloxProfileAsync(robloxUserId);
     }
 
     /// <summary>

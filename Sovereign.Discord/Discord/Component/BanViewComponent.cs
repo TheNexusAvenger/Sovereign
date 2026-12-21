@@ -12,6 +12,12 @@ namespace Sovereign.Discord.Discord.Component;
 public class BanViewComponent
 {
     /// <summary>
+    /// Returns the caching client for user profiles.
+    /// Intended to be replaced by unit tests.
+    /// </summary>
+    public static Func<string, RobloxUserProfileClient> GetCachingClient = (domain) => RobloxUserProfileClient.GetCachingClientAsync(domain).Result;
+    
+    /// <summary>
     /// Roblox user id for the (un)ban.
     /// </summary>
     private readonly long _robloxUserId;
@@ -44,12 +50,13 @@ public class BanViewComponent
     /// <summary>
     /// Creates a ban view component.
     /// </summary>
+    /// <param name="domain">Domain of the (un)ban.</param>
     /// <param name="robloxUserId">Roblox user id for the (un)ban.</param>
     /// <param name="banRecordResponse">Ban entry to display, if one exists.</param>
     /// <param name="banIndex">Index of the ban that is displayed.</param>
     /// <param name="userProfileResponse">User profile for the (un)banned Roblox user. If not provided, it will be fetched.</param>
     /// <param name="banningUserProfileResponse">User profile for the (un)banning Roblox user. If not provided, it will be fetched.</param>
-    public BanViewComponent(long robloxUserId, BanRecordResponse banRecordResponse, int banIndex = 0, UserProfileResponse? userProfileResponse = null, UserProfileResponse? banningUserProfileResponse = null)
+    public BanViewComponent(string domain, long robloxUserId, BanRecordResponse banRecordResponse, int banIndex = 0, UserProfileResponse? userProfileResponse = null, UserProfileResponse? banningUserProfileResponse = null)
     {
         this._robloxUserId = robloxUserId;
         this._banEntry = banRecordResponse.Entries.FirstOrDefault();
@@ -59,7 +66,7 @@ public class BanViewComponent
         var banningUserId = this._banEntry?.Reason?.ActingUserId;
         if (userProfileResponse == null || (banningUserId != null && banningUserProfileResponse == null))
         {
-            var client = RobloxUserProfileClient.CachingClient;
+            var client = GetCachingClient(domain);
             this._userProfileResponse = userProfileResponse ?? client.GetRobloxProfileAsync(robloxUserId).Result;
             if (banningUserId != null)
             {

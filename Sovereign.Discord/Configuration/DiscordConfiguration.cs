@@ -59,6 +59,11 @@ public class DiscordDomainConfiguration
     public string? ApiSecretKey { get; set; }
     
     /// <summary>
+    /// Name of the Open Cloud API key for getting user profiles.
+    /// </summary>
+    public string? OpenCloudApiKeyName { get; set; }
+    
+    /// <summary>
     /// Options to show when banning.
     /// </summary>
     public List<DiscordDomainBanOptionConfiguration>? BanOptions { get; set; }

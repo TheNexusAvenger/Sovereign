@@ -1,8 +1,9 @@
 ﻿using System.Text.Json.Serialization;
+using Bouncer.Web.Client.Response;
 
 namespace Sovereign.Core.Web.Client.Response;
 
-public class UserProfileResponse
+public class UserProfileResponse: BaseRobloxOpenCloudResponse
 {
     /// <summary>
     /// Username of the Roblox user.
@@ -19,7 +20,7 @@ public class UserProfileResponse
     /// <summary>
     /// Description of the Roblox user.
     /// </summary>
-    [JsonPropertyName("description")]
+    [JsonPropertyName("about")]
     public string Description { get; set; } = null!;
 }
 

@@ -34,7 +34,7 @@ public class ViewBanCommands : ExtendedInteractionModuleBase
                 var banRecordResponse = await context.GetBanRecordAsync(domain, robloxUserId);
                 if (banRecordResponse.Status == ResponseStatus.Success)
                 {
-                    var component = new BanViewComponent(robloxUserId, banRecordResponse);
+                    var component = new BanViewComponent(domain, robloxUserId, banRecordResponse);
                     Logger.Info($"Returning ban record of user {robloxUserId} to Discord user {discordUserId}.");
                     await context.RespondAsync(embed: component.GetEmbed(), components: component.GetMessageComponent());
                 }
@@ -81,7 +81,7 @@ public class ViewBanCommands : ExtendedInteractionModuleBase
                 var banRecordResponse = await context.GetBanRecordAsync(domain, robloxUserId, entryIndex);
                 if (banRecordResponse.Status == ResponseStatus.Success)
                 {
-                    var component = new BanViewComponent(robloxUserId, banRecordResponse, entryIndex);
+                    var component = new BanViewComponent(domain, robloxUserId, banRecordResponse, entryIndex);
                     Logger.Info($"Returning ban record index {entryIndex} of user {robloxUserId} to Discord user {discordUserId}.");
                     await context.UpdateComponentAsync(embed: component.GetEmbed(), messageComponent: component.GetMessageComponent());
                 }

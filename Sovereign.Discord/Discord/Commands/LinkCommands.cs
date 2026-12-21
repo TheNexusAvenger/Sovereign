@@ -75,7 +75,7 @@ public class LinkCommands : ExtendedInteractionModuleBase
             // Verify that the user description contains the link code.
             try
             {
-                var userProfile = await context.GetRobloxProfileAsync(robloxUserId);
+                var userProfile = await context.GetRobloxProfileAsync(domain, robloxUserId);
                 if (!userProfile.Description.Contains(linkCode))
                 {
                     await context.RespondAsync($"The link code was not found in your profile's description (https://www.roblox.com/users/{robloxUserId}/profile).");

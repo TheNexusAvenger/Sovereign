@@ -138,9 +138,10 @@ public class TestInteractionContextWrapper : IInteractionContextWrapper
     /// Fetches the Roblox user profile.
     /// The information is not cached due to the use case in the Discord bot relying on not caching.
     /// </summary>
+    /// <param name="domain">Domain of the bans to get the API key for.</param>
     /// <param name="robloxUserId">Roblox user id to get.</param>
     /// <returns>User profile for the user id.</returns>
-    public Task<UserProfileResponse> GetRobloxProfileAsync(long robloxUserId)
+    public Task<UserProfileResponse> GetRobloxProfileAsync(string domain, long robloxUserId)
     {
         return Task.FromResult(this.UserProfileResponse);
     }

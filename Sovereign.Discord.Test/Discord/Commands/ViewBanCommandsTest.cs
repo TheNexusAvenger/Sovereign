@@ -1,12 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using Bouncer.Test.Web.Client.Shim;
 using Discord;
 using NUnit.Framework;
 using Sovereign.Core.Model;
 using Sovereign.Core.Model.Response;
 using Sovereign.Core.Model.Response.Api;
+using Sovereign.Core.Web.Client;
 using Sovereign.Discord.Discord.Commands;
+using Sovereign.Discord.Discord.Component;
 using Sovereign.Discord.Test.Discord.Shim;
 
 namespace Sovereign.Discord.Test.Discord.Commands;
@@ -44,6 +48,10 @@ public class ViewBanCommandsTest
         
         this._viewBanCommands = new ViewBanCommands();
         this._viewBanCommands.SetOverrideContextWrapper(this._interactionContext);
+
+        var client = new TestHttpClient();
+        BanViewComponent.GetCachingClient = (domain) => new RobloxUserProfileClient(client);
+        client.SetResponse("https://apis.roblox.com/cloud/v2/users/12345", HttpStatusCode.OK, "{}");
     }
     
     [Test]
